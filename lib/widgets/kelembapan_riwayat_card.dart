@@ -86,7 +86,7 @@ class _KelembapanRiwayatCardState extends State<KelembapanRiwayatCard> {
               ],
             ),
           ),
-          Text('${r.liter.toStringAsFixed(1)} L',
+          Text('${r.liter.toStringAsFixed(2)} L',
               style: AppTextStyles.cardTitle),
         ],
       ),
@@ -97,8 +97,7 @@ class _KelembapanRiwayatCardState extends State<KelembapanRiwayatCard> {
   Widget build(BuildContext context) {
     final svc = MqttService.instance;
     return ListenableBuilder(
-      listenable: Listenable.merge(
-          [svc.link, svc.perangkatOnline, svc.riwayat]),
+      listenable: Listenable.merge([svc.link, svc.perangkatOnline, svc.riwayat]),
       builder: (context, _) {
         final daftar = svc.riwayat.value; // null = belum ada data
         final live =
@@ -164,6 +163,7 @@ class _KelembapanRiwayatCardState extends State<KelembapanRiwayatCard> {
                       ),
                     ),
                   ),
+
               ],
             ),
           ),

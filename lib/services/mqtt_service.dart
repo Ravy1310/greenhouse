@@ -34,6 +34,9 @@ class PerangkatStatus {
   final double literSesi; // liter pada sesi siram ini
   final double literTotal; // akumulasi liter sejak reset
   final bool alarmFlow; // pompa dimatikan karena tidak ada aliran
+  final double pulsaPerLiter; // faktor kalibrasi sensor aliran
+  final int pulsaSesi; // jumlah pulsa pada sesi pompa terakhir
+  final bool dukungKalibrasi; // false = sketch ESP32 lama (belum ada kalibrasi)
 
   // Sesi penyiraman terakhir (dicatat ESP32, tahan restart)
   final String terakhirWaktu; // "yyyy-MM-dd HH:mm:ss", kosong = belum ada
@@ -55,6 +58,9 @@ class PerangkatStatus {
     this.literSesi = 0,
     this.literTotal = 0,
     this.alarmFlow = false,
+    this.pulsaPerLiter = 450,
+    this.pulsaSesi = 0,
+    this.dukungKalibrasi = false,
     this.terakhirWaktu = '',
     this.terakhirSumber = '-',
     this.terakhirDurasiDetik = 0,
@@ -78,6 +84,11 @@ class PerangkatStatus {
         literSesi: _dbl(j['liter_sesi']),
         literTotal: _dbl(j['liter_total']),
         alarmFlow: j['alarm_flow'] == true,
+        pulsaPerLiter: _dbl(j['pulsa_per_liter']) > 0
+            ? _dbl(j['pulsa_per_liter'])
+            : 450,
+        pulsaSesi: _int(j['pulsa_sesi']),
+        dukungKalibrasi: j.containsKey('pulsa_per_liter'),
         terakhirWaktu: (j['terakhir_waktu'] ?? '').toString(),
         terakhirSumber: (j['terakhir_sumber'] ?? '-').toString(),
         terakhirDurasiDetik: _int(j['terakhir_durasi']),
@@ -92,6 +103,7 @@ class PerangkatStatus {
     int? berjalanDetik,
     double? flowLpm,
     double? literSesi,
+    int? pulsaSesi,
   }) =>
       PerangkatStatus(
         pompa: pompa ?? this.pompa,
@@ -106,6 +118,9 @@ class PerangkatStatus {
         literSesi: literSesi ?? this.literSesi,
         literTotal: literTotal,
         alarmFlow: alarmFlow,
+        pulsaPerLiter: pulsaPerLiter,
+        pulsaSesi: pulsaSesi ?? this.pulsaSesi,
+        dukungKalibrasi: dukungKalibrasi,
         terakhirWaktu: terakhirWaktu,
         terakhirSumber: terakhirSumber,
         terakhirDurasiDetik: terakhirDurasiDetik,
@@ -298,6 +313,7 @@ class MqttService {
               berjalanDetik: _int(j['berjalan']),
               flowLpm: _dbl(j['lpm']),
               literSesi: _dbl(j['liter']),
+              pulsaSesi: _int(j['pulsa']),
             );
           } catch (_) {}
           break;
@@ -413,6 +429,18 @@ class MqttService {
 
   /// Reset total liter akumulasi di ESP32.
   bool resetTotalLiter() => _kirim('flow/reset', '1');
+
+  /// Kalibrasi sensor aliran dengan volume sebenarnya (liter) dari wadah ukur,
+  /// dari sesi pompa terakhir. ESP32 menghitung faktor = pulsa sesi / liter.
+  bool kalibrasiDenganLiter(double liter) =>
+      _kirim('kalibrasi/set', 'LITER:${liter.toStringAsFixed(3)}');
+
+  /// Isi faktor pulsa per liter langsung (50..5000).
+  bool kalibrasiFaktor(double faktor) =>
+      _kirim('kalibrasi/set', 'FAKTOR:${faktor.toStringAsFixed(2)}');
+
+  /// Kembalikan faktor ke nilai bawaan sketch.
+  bool kalibrasiReset() => _kirim('kalibrasi/set', 'RESET');
 
   bool aturWaktu(DateTime t) {
     String p(int n) => n.toString().padLeft(2, '0');
