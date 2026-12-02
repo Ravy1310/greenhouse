@@ -10,6 +10,14 @@ import '../theme/app_colors.dart';
 // TREATMENT GUIDE SCREEN
 // =============================================================================
 
+/// Membuka tautan (PDF jurnal) di aplikasi luar: peramban / pembaca PDF.
+Future<void> _bukaTautan(String url) async {
+  final uri = Uri.parse(url);
+  if (await canLaunchUrl(uri)) {
+    await launchUrl(uri, mode: LaunchMode.externalApplication);
+  }
+}
+
 /// Layar penuh panduan pengobatan & penyelamatan tanaman.
 /// Data konten dibaca dari [TreatmentGuides] (lib/data/treatment_guides.dart).
 class TreatmentGuideScreen extends StatelessWidget {
@@ -156,6 +164,7 @@ class _GuideTopBar extends StatelessWidget {
 
 // ─────────────────────────────────────────────────────────────────────────────
 // Placeholder tanaman sehat
+// (hanya tampil bila TreatmentGuides.forLabel(healthy) mengembalikan null)
 // ─────────────────────────────────────────────────────────────────────────────
 class _HealthyPlaceholder extends StatelessWidget {
   final DiseaseResult result;
@@ -321,9 +330,11 @@ class _GuideBodyState extends State<_GuideBody> {
             const SizedBox(height: 10),
           ],
 
-          // 4. Rekomendasi obat
-          _MedicineSection(guide: guide),
-          const SizedBox(height: 10),
+          // 4. Rekomendasi obat (disembunyikan bila tidak ada obat)
+          if (guide.medicines.isNotEmpty) ...[
+            _MedicineSection(guide: guide),
+            const SizedBox(height: 10),
+          ],
 
           // 5. Tidak terbukti
           if (guide.notProven != null) ...[
@@ -1198,10 +1209,8 @@ class _SourceRow extends StatelessWidget {
   final GuideSource src;
   const _SourceRow({required this.src});
 
-  Future<void> _launch() async {
-    final uri = Uri.parse(src.url);
-    if (await canLaunchUrl(uri)) await launchUrl(uri);
-  }
+  // Sumber jurnal yang tautannya langsung ke PDF diberi tanda "PDF" di publisher.
+  bool get _isPdf => src.publisher.contains('PDF');
 
   @override
   Widget build(BuildContext context) {
@@ -1232,7 +1241,7 @@ class _SourceRow extends StatelessWidget {
           const SizedBox(width: 8),
           Expanded(
             child: GestureDetector(
-              onTap: _launch,
+              onTap: () => _bukaTautan(src.url),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -1258,6 +1267,14 @@ class _SourceRow extends StatelessWidget {
               ),
             ),
           ),
+          if (_isPdf) ...[
+            const SizedBox(width: 6),
+            GestureDetector(
+              onTap: () => _bukaTautan(src.url),
+              child: const Icon(Icons.picture_as_pdf_outlined,
+                  size: 18, color: Color(0xFFDC2626)),
+            ),
+          ],
         ],
       ),
     );
@@ -1280,12 +1297,7 @@ class _SourceBadges extends StatelessWidget {
       children: ids.map((id) {
         final src = guide.sourceById(id);
         return GestureDetector(
-          onTap: src == null
-              ? null
-              : () async {
-                  final uri = Uri.parse(src.url);
-                  if (await canLaunchUrl(uri)) await launchUrl(uri);
-                },
+          onTap: src == null ? null : () => _bukaTautan(src.url),
           child: Container(
             padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 2),
             decoration: BoxDecoration(

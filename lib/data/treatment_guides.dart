@@ -8,6 +8,7 @@ import '../models/treatment_guide.dart';
 /// - Panduan ini ringkasan dari literatur/extension, bukan resep dokter tanaman.
 /// - Nama merek obat SENGAJA tidak dicantumkan: izin edar berbeda antar negara.
 /// - Jadwal pemantauan adalah panduan praktis, bukan batas waktu dari penelitian.
+/// - Sumber jurnal (PDF): S1, S4, S18, S19, S20.
 class TreatmentGuides {
   TreatmentGuides._();
 
@@ -18,9 +19,132 @@ class TreatmentGuides {
       case DiseaseLabel.leafWithering:
         return leafWithering;
       case DiseaseLabel.healthy:
-        return null;
+        return healthy; // ubah ke `return null;` bila tombol tidak diinginkan
     }
   }
+
+  // ───────────────────────────────────────────────────────────────────────────
+  // SEHAT
+  // ───────────────────────────────────────────────────────────────────────────
+
+  static const TreatmentGuide healthy = TreatmentGuide(
+    title: 'Panduan Perawatan Tanaman Sehat',
+    subtitle: 'Pencegahan lebih efektif daripada pengobatan',
+    urgencyLabel: 'Tanaman sehat · Pertahankan perawatan rutin',
+    urgency: GuideUrgency.diagnose,
+    intro:
+        'Tanaman terdeteksi sehat. Dua masalah utama pada sansevieria adalah busuk '
+        'akar akibat penyiraman berlebih dan bercak atau hawar daun akibat jamur '
+        'yang masuk lewat luka pada daun. Kebiasaan berikut mencegah keduanya.',
+    materials: [
+      'Jari atau tusuk kayu (cek media)',
+      'Pot berlubang drainase',
+      'Media porous (campuran kaktus/perlite)',
+      'Gunting bersih + alkohol',
+    ],
+    steps: [
+      GuideStep(
+        title: 'Siram hanya saat media kering',
+        description:
+            'Penyiraman berlebih menyebabkan busuk akar karena akar kekurangan '
+            'oksigen. Sansevieria menyimpan air di daun dan tidak butuh air sesering '
+            'tanaman lain.',
+        items: [
+          'Tusukkan jari ±5 cm ke media; siram bila sudah kering',
+          'Jangan biarkan air menggenang di tatakan pot',
+          'Atur durasi jadwal otomatis agar media tidak terus basah',
+        ],
+        tip: 'Kebutuhan air turun saat udara dingin atau lembap; sesuaikan jadwal.',
+        sourceIds: ['S6', 'S14', 'S18'],
+      ),
+      GuideStep(
+        title: 'Lindungi daun dari luka dan basah',
+        description:
+            'Pada percobaan inokulasi, jamur penyebab bercak daun hanya menginfeksi '
+            'bagian yang terluka; daun tanpa luka tidak terinfeksi.',
+        items: [
+          'Hindari menggores atau menekuk daun saat memindahkan pot',
+          'Siram ke media, jangan ke daun atau celah antar daun',
+          'Beri jarak antar pot agar udara bersirkulasi',
+        ],
+        sourceIds: ['S1', 'S19'],
+      ),
+      GuideStep(
+        title: 'Jaga kebersihan alat dan area',
+        description:
+            'Patogen dapat bertahan pada alat yang terkontaminasi, sehingga '
+            'membersihkan alat pangkas mencegah penularan antar tanaman.',
+        items: [
+          'Bersihkan gunting dengan alkohol sebelum dan sesudah dipakai',
+          'Buang daun kering atau rusak yang jatuh di media',
+        ],
+        tip: 'Alkohol isopropil 70% menghentikan pertumbuhan jamur pada uji agar '
+            '(laboratorium); gunakan untuk alat, bukan disemprot ke daun.',
+        sourceIds: ['S18', 'S19'],
+      ),
+      GuideStep(
+        title: 'Pindai berkala',
+        description:
+            'Pemeriksaan rutin membantu menangkap gejala sejak dini, saat '
+            'penanganan masih mudah.',
+        items: [
+          'Pindai ulang tanaman secara berkala',
+          'Simpan hasilnya ke Riwayat Deteksi untuk membandingkan perubahan',
+        ],
+      ),
+    ],
+    medicines: [],
+    monitoring: [
+      MonitorEntry(
+        day: 'Mingguan',
+        title: 'Periksa daun dan media',
+        good: 'daun tegak tanpa bercak, media kering di antara penyiraman',
+        bad: 'bercak berair, daun menguning, atau media selalu basah',
+      ),
+      MonitorEntry(
+        day: 'Bulanan',
+        title: 'Pindai ulang dan cek dasar pot',
+        good: 'hasil tetap sehat, tunas baru tumbuh',
+        bad: 'hasil berubah menjadi antraknosa atau layu daun: ikuti protokolnya',
+      ),
+    ],
+    sources: [
+      GuideSource(
+        'S1',
+        'First Report on Colletotrichum sansevieriae Causing Anthracnose of '
+            'Sansevieria trifasciata in Germany',
+        'Brand & Wichura, Gesunde Pflanzen 75:61-66 (2023) · PDF',
+        'https://link.springer.com/content/pdf/10.1007/s10343-022-00777-1.pdf',
+      ),
+      GuideSource(
+        'S6',
+        'Snake Plant: A Forgiving, Low-maintenance Houseplant',
+        'Penn State Extension (2023)',
+        'https://extension.psu.edu/snake-plant-a-forgiving-low-maintenance-houseplant',
+      ),
+      GuideSource(
+        'S14',
+        'Snake Plant Care',
+        'White Flower Farm (publikasi kebun, bukan universitas)',
+        'https://www.whiteflowerfarm.com/snake-plant-care',
+      ),
+      GuideSource(
+        'S18',
+        'Overview of the Diseases of Dracaena trifasciata (Asparagales: '
+            'Asparagaceae)',
+        'Alberca dkk., Plant Protection News 108(2):90-97 (2025) · PDF',
+        'https://ia.spcras.ru/index.php/vizr/article/view/17087/15513',
+      ),
+      GuideSource(
+        'S19',
+        'Lasiodiplodia sp. associated with leafspot of Dracaena trifasciata in '
+            'the Philippines and its growth inhibition by common household '
+            'disinfectants',
+        'Alberca dkk., Plant Pathology & Quarantine 16:158-167 (2026) · PDF',
+        'https://plantpathologyquarantine.org/pdf/PP16_1_14.pdf',
+      ),
+    ],
+  );
 
   // ───────────────────────────────────────────────────────────────────────────
   // ANTRAKNOSA
@@ -65,24 +189,30 @@ class TreatmentGuides {
         title: 'Buang daun yang bergejala',
         description:
             'Daun bergejala dibuang dan dimusnahkan. Lakukan saat daun kering dan '
-            'gunakan alat yang sudah didisinfeksi.',
+            'gunakan alat yang sudah didisinfeksi. Menurut ulasan Alberca dkk. '
+            '(2025), membuang bagian tanaman yang menguning, cokelat, atau layu '
+            'membantu mencegah penyebaran patogen.',
         items: [
           'Lakukan saat daun dan alas kering, jangan memangkas dalam kondisi basah',
-          'Disinfeksi gunting sebelum memotong dan di antara setiap potongan',
+          'Disinfeksi gunting sebelum memotong dan di antara setiap potongan '
+              '(alkohol isopropil 70% menghentikan pertumbuhan jamur pada uji agar)',
           'Potong daun bercak sampai pangkal, setinggi permukaan media',
           'Bungkus potongan dengan plastik lalu buang; jangan ditinggal di media',
         ],
         tip: 'Fungisida tidak menyembuhkan bercak yang sudah ada, jadi membuang '
             'daun yang terparah adalah langkah utama.',
-        warning: 'Memangkas saat basah mempermudah penyebaran spora ke daun lain.',
-        sourceIds: ['S1', 'S2', 'S6'],
+        warning: 'Memangkas saat basah mempermudah penyebaran spora ke daun lain. '
+            'Disinfektan baru diuji pada agar, bukan pada tanaman: pakai untuk '
+            'alat, jangan disemprot ke daun.',
+        sourceIds: ['S1', 'S2', 'S6', 'S18', 'S19'],
       ),
       GuideStep(
         title: 'Jaga daun tetap kering',
         description:
             'Infeksi berlangsung saat permukaan daun tetap basah. Menurut UF/IFAS, '
             'bila daun basah empat jam atau lebih setelah disiram atau terkena '
-            'hujan, jamur mulai mematikan jaringan.',
+            'hujan, jamur mulai mematikan jaringan. Brand & Wichura (2023) juga '
+            'mencatat daun tanpa luka tidak terinfeksi pada percobaan.',
         items: [
           'Siram langsung ke media, jangan ke daun atau celah antar daun',
           'Siram pagi hari agar daun sempat kering sebelum malam',
@@ -108,7 +238,7 @@ class TreatmentGuides {
         ],
         warning: 'Jangan melebihi dosis pada label. Hasil uji laboratorium pada '
             'daun terpisah belum tentu sama pada tanaman di rumah Anda.',
-        sourceIds: ['S2', 'S3', 'S4'],
+        sourceIds: ['S1', 'S2', 'S3', 'S4'],
       ),
     ],
     medicinesNote:
@@ -136,12 +266,17 @@ class TreatmentGuides {
         usage:
             'Semprot sebelum penyakit meluas. UF/IFAS: fungisida sistemik memberi '
             'kontrol terbaik bila diaplikasikan sebelum penyakit berkembang. Pada '
-            'uji daun terpisah, azoksistrobin melindungi 100% daun bila diberikan '
-            'pada hari inokulasi, tetapi efek penyembuhannya terbatas bila baru '
-            'diberikan tiga hari setelah infeksi.',
+            'uji daun terpisah (Pérez-León dkk., 2015), azoksistrobin melindungi '
+            '100% daun bila diberikan pada hari inokulasi, tetapi efek '
+            'penyembuhannya terbatas bila baru diberikan tiga hari setelah '
+            'infeksi. Ulasan Alberca dkk. (2025) melaporkan tiofanat-metil dan '
+            'difenokonazol+azoksistrobin menghambat patogen antraknosa pada uji '
+            'laboratorium.',
         warning: 'Gunakan sesuai label dan gilir bahan aktif. Hasil laboratorium '
-            'pada daun terpisah belum tentu sama pada tanaman utuh.',
-        sourceIds: ['S2', 'S4'],
+            'belum tentu sama pada tanaman utuh. Ulasan Alberca dkk. (2025) '
+            'mencatat tebukonazol dan flusilazol bersifat fitotoksik; pada uji '
+            'Pérez-León dkk. difenokonazol tunggal tidak berbeda dari kontrol.',
+        sourceIds: ['S2', 'S4', 'S18'],
       ),
     ],
     notProven:
@@ -190,10 +325,10 @@ class TreatmentGuides {
     sources: [
       GuideSource(
         'S1',
-        'Colletotrichum sansevieriae Causing Anthracnose of Sansevieria '
-            "trifasciata 'Laurentii' and 'Moonshine' in South Florida",
-        'Campoverde & Palmateer, Proc. Fla. State Hort. Soc. 125 (2012)',
-        'https://journals.flvc.org/fshs/article/download/84019/80994/102092',
+        'First Report on Colletotrichum sansevieriae Causing Anthracnose of '
+            'Sansevieria trifasciata in Germany',
+        'Brand & Wichura, Gesunde Pflanzen 75:61-66 (2023) · PDF',
+        'https://link.springer.com/content/pdf/10.1007/s10343-022-00777-1.pdf',
       ),
       GuideSource(
         'S2',
@@ -209,10 +344,10 @@ class TreatmentGuides {
       ),
       GuideSource(
         'S4',
-        'Chemical control of anthracnose of Sansevieria trifasciata var. Hahnii '
-            'on a detached-leaf system',
-        'Pérez-León dkk., Agronomía Mesoamericana 26(2), 2015',
-        'https://revistas.ucr.ac.cr/index.php/agromeso/article/view/19323',
+        'Combate quimico de la antracnosis de Sansevieria trifasciata var. Hahnii '
+            'en un sistema de hojas separadas',
+        'Pérez-León dkk., Agronomía Mesoamericana 26(2):305-313 (2015) · PDF',
+        'https://www.redalyc.org/pdf/437/43738993011.pdf',
       ),
       GuideSource(
         'S5',
@@ -233,6 +368,21 @@ class TreatmentGuides {
         'White Flower Farm (publikasi kebun, bukan universitas)',
         'https://www.whiteflowerfarm.com/snake-plant-care',
       ),
+      GuideSource(
+        'S18',
+        'Overview of the Diseases of Dracaena trifasciata (Asparagales: '
+            'Asparagaceae)',
+        'Alberca dkk., Plant Protection News 108(2):90-97 (2025) · PDF',
+        'https://ia.spcras.ru/index.php/vizr/article/view/17087/15513',
+      ),
+      GuideSource(
+        'S19',
+        'Lasiodiplodia sp. associated with leafspot of Dracaena trifasciata in '
+            'the Philippines and its growth inhibition by common household '
+            'disinfectants',
+        'Alberca dkk., Plant Pathology & Quarantine 16:158-167 (2026) · PDF',
+        'https://plantpathologyquarantine.org/pdf/PP16_1_14.pdf',
+      ),
     ],
   );
 
@@ -249,9 +399,10 @@ class TreatmentGuides {
         'Label "Leaf Withering" pada dataset menggambarkan gejala (daun layu atau '
         'mengering), bukan satu penyakit tertentu, dan dataset tidak menyebut '
         'penyebabnya. Pada sansevieria, busuk akar akibat media terlalu basah adalah '
-        'masalah yang umum; penyebab lain antara lain kekurangan air, suhu dingin, '
-        'sengatan matahari, dan hama. Karena penyebab tidak bisa dipastikan dari '
-        'foto, ikuti pemeriksaan di bawah sebelum mengobati.',
+        'masalah yang umum; hawar atau bercak daun akibat jamur (mis. Lasiodiplodia, '
+        'Neoscytalidium) juga dilaporkan. Penyebab lain antara lain kekurangan air, '
+        'suhu dingin, sengatan matahari, dan hama. Karena penyebab tidak bisa '
+        'dipastikan dari foto, ikuti pemeriksaan di bawah sebelum mengobati.',
     materials: [
       'Jari atau tusuk kayu (cek media)',
       'Gunting bersih + alkohol',
@@ -265,7 +416,9 @@ class TreatmentGuides {
         title: 'Cek media dan akar',
         description:
             'Kelebihan air dan kekurangan air bisa tampak sama pada tanaman (daun '
-            'layu), jadi periksa media dan akar sebelum menyiram atau mengobati.',
+            'layu), jadi periksa media dan akar sebelum menyiram atau mengobati. '
+            'Ulasan Alberca dkk. (2025) mencatat busuk akar pada Dracaena ditandai '
+            'pertumbuhan terhambat, daun menguning, hingga tanaman mati.',
         items: [
           'Tusukkan jari ±5 cm ke media: becek berarti kelebihan air, kering total '
               'berarti kekurangan',
@@ -274,7 +427,7 @@ class TreatmentGuides {
               'lunak, dan mudah lepas',
         ],
         tip: 'Jangan menyiram lebih banyak sebelum tahu medianya basah atau kering.',
-        sourceIds: ['S6', 'S7', 'S11', 'S14'],
+        sourceIds: ['S6', 'S7', 'S11', 'S14', 'S18'],
       ),
       GuideStep(
         title: 'Jika akar busuk: selamatkan',
@@ -298,16 +451,37 @@ class TreatmentGuides {
         title: 'Perbaiki penyiraman, suhu, dan cahaya',
         description:
             'Sansevieria menyimpan air di daun dan mudah busuk bila media basah '
-            'terus-menerus. Siram hanya saat media kering.',
+            'terus-menerus. Siram hanya saat media kering. Ulasan Alberca dkk. '
+            '(2025): penyiraman berlebih menyebabkan busuk akar pada Dracaena '
+            'karena akar kekurangan oksigen.',
         items: [
           'Biarkan media kering sepenuhnya di antara penyiraman',
           'Cek dengan jari sebelum menyiram, bukan menurut jadwal',
+          'Atur durasi jadwal otomatis agar tidak berlebihan',
           'Jangan biarkan air menggenang di tatakan atau di sela daun',
           'Jauhkan dari suhu di bawah 10 °C dan embusan dingin',
           'Hindari matahari langsung yang terik; cahaya terang tidak langsung paling baik',
         ],
         tip: 'Kebutuhan air turun saat udara dingin atau lembap, sesuaikan frekuensinya.',
-        sourceIds: ['S6', 'S12', 'S13', 'S14'],
+        sourceIds: ['S6', 'S12', 'S13', 'S14', 'S18'],
+      ),
+      GuideStep(
+        title: 'Buang daun layu dan cegah hawar jamur',
+        description:
+            'Bila bagian daun cokelat atau menguning meluas, penyebabnya bisa hawar '
+            'daun akibat jamur. Kee dkk. (2017) mencatat lesi berpusat gelap yang '
+            'meluas menjadi kecokelatan dan menguning; Alberca dkk. (2026) mencatat '
+            'infeksi bercak daun hanya terjadi pada bagian yang terluka.',
+        items: [
+          'Potong daun yang layu, cokelat, atau menguning dengan gunting bersih',
+          'Disinfeksi gunting sebelum dan sesudah memotong (alkohol isopropil 70% '
+              'menghentikan pertumbuhan jamur pada uji agar)',
+          'Hindari melukai daun dan jaga daun tetap kering',
+          'Buang potongan; jangan ditinggal di media',
+        ],
+        warning: 'Disinfektan baru diuji pada agar, bukan pada tanaman: pakai untuk '
+            'alat, jangan disemprot ke daun.',
+        sourceIds: ['S18', 'S19', 'S20'],
       ),
       GuideStep(
         title: 'Periksa hama dan rapikan daun',
@@ -329,7 +503,7 @@ class TreatmentGuides {
     medicinesNote:
         'Tidak ada obat tunggal untuk "daun layu" karena penyebabnya beragam. '
         'Perbaikan media, drainase, dan penyiraman adalah penanganan utama. '
-        'Fungisida hanya relevan bila penyebabnya jamur akar yang terkonfirmasi dan '
+        'Fungisida hanya relevan bila penyebabnya jamur yang terkonfirmasi dan '
         'efeknya bergantung jenis patogen; tanyakan penyuluh pertanian.',
     medicines: [
       MedicineItem(
@@ -457,6 +631,28 @@ class TreatmentGuides {
         'Mealy bugs on houseplants',
         'CSU Extension PlantTalk Colorado',
         'https://planttalk.colostate.edu/topics/insects-diseases/1466-mealy-bugs-houseplants',
+      ),
+      GuideSource(
+        'S18',
+        'Overview of the Diseases of Dracaena trifasciata (Asparagales: '
+            'Asparagaceae)',
+        'Alberca dkk., Plant Protection News 108(2):90-97 (2025) · PDF',
+        'https://ia.spcras.ru/index.php/vizr/article/view/17087/15513',
+      ),
+      GuideSource(
+        'S19',
+        'Lasiodiplodia sp. associated with leafspot of Dracaena trifasciata in '
+            'the Philippines and its growth inhibition by common household '
+            'disinfectants',
+        'Alberca dkk., Plant Pathology & Quarantine 16:158-167 (2026) · PDF',
+        'https://plantpathologyquarantine.org/pdf/PP16_1_14.pdf',
+      ),
+      GuideSource(
+        'S20',
+        'Characterisation of Neoscytalidium dimidiatum causing leaf blight on '
+            'Sansevieria trifasciata in Malaysia',
+        'Kee dkk., Australasian Plant Disease Notes 12:60 (2017) · PDF',
+        'https://link.springer.com/content/pdf/10.1007/s13314-017-0284-z.pdf',
       ),
     ],
   );
